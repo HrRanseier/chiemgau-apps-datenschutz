@@ -67,7 +67,13 @@
 
 <main>
 
-<p><strong>Stand: 2. November 2026</strong></p>
+<p><strong>Stand: 1. Dezember 2026</strong></p>
+
+<aside class="notice" aria-label="Anbieter der Ortssuche">
+  <p><strong>Ortssuche der Funk Toolbox</strong><br>
+    <a href="https://locationiq.com/?ref=link-back">Search by LocationIQ.com</a>
+  </p>
+</aside>
 
 <p>
 Diese Datenschutzerklärung informiert über die Verarbeitung
@@ -191,46 +197,87 @@ Datenschutzbestimmungen:
   </li>
 </ul>
 
-<h2>5. Standortdaten</h2>
+<h2>5. Standortdaten und Ortssuche</h2>
 
 <p>
-Einige Funktionen, insbesondere Umkreissuchen
-nach Funkstationen, Repeatern oder anderen
-Standorten, verwenden Standortinformationen.
+Die Nutzung der Standort- und Ortssuchfunktionen ist freiwillig.
+Für Umkreissuchen nach Repeatern, EchoLink-Knoten und Flugplätzen
+sendet die App den GPS-Standort oder die Koordinaten eines gesuchten
+Orts ungerundet an das Backend der Funk Toolbox. Das Backend
+berechnet damit die Entfernungen.
 </p>
 
 <p>
-Wenn der Nutzer eine solche Funktion verwendet,
-können genaue GPS-Koordinaten an das Backend
-der Funk Toolbox übermittelt werden.
+Für die Länder- beziehungsweise Regionsbestimmung bei Repeater- und
+EchoLink-Suchen übermittelt das Backend die auf etwa 10 km gerundete
+Position an LocationIQ, einen Dienst von Unwired Labs (India) Pvt Ltd.
+RepeaterBook erhält die erforderliche Länder- oder Regionskennung,
+keine Standortkoordinaten. Für die Flugplatz-Umkreissuche berechnet
+das Backend die Entfernungen aus den OpenAIP-Flugplatzdaten, ohne
+Standortkoordinaten an OpenAIP zu übermitteln. Bei der Suche nach
+einem Flugplatznamen wird der Suchtext an OpenAIP übermittelt.
 </p>
 
 <p>
-Für geografische Abfragen können Standortkoordinaten
-auch an OpenStreetMap-Dienste, insbesondere
-Nominatim, übertragen werden.
+Bei der Ortssuche im Locator-Rechner, in den Logbüchern, in den
+Stationsstandardwerten sowie bei EchoLink und Repeatern sendet die
+App den eingegebenen Text an das Backend. Dieses gibt den Text an
+LocationIQ weiter und erhält Koordinaten und Ortsbezeichnung zurück.
+Dies gilt auch für ein QTH der Gegenstation, wenn die App dazu den
+Locator ermittelt. Für die Ermittlung des Ortsnamens zum eigenen
+GPS-Standort im Logbuch rundet die App die Position auf etwa 1 km.
 </p>
 
 <p>
-Die Standortdaten dienen der Bereitstellung
-angeforderter Suchergebnisse und Kartenfunktionen.
-Die Nutzung der entsprechenden Funktionen
-ist freiwillig.
+Bei diesen serverseitigen LocationIQ-Anfragen erhält der Anbieter
+den Suchtext oder die gerundete Position und die IP-Adresse des
+Backends. Die Geräte-IP-Adresse wird dabei nicht weitergeleitet.
+Die App und das Backend verwenden Zwischenspeicher mit einer
+Gültigkeit von höchstens 48 Stunden. Der Datenbankcache für Ortssuchen
+enthält einen Prüfwert des Suchtexts, Fundort, Koordinaten und Land;
+der Arbeitsspeichercache enthält Suchtext und Ergebnis. Suchtexte
+ohne Ergebnis werden bis zu 10 Minuten zwischengespeichert.
+Gerätekennungen und IP-Adressen sind nicht Teil dieser Suchcaches.
 </p>
 
 <p>
-Auf dem Backend können GPS-Koordinaten in
-technischen Zugriffsprotokollen enthalten sein.
-Eine verbindliche Aufbewahrungsdauer dieser
-Hosting-Protokolle ist derzeit nicht bestätigt.
+Nach Auskunft von LocationIQ werden Anfragen an den verwendeten
+EU-Endpunkt innerhalb der EU verarbeitet. In Supportfällen können
+Mitarbeiter des Supportteams in Indien für Unterstützung und
+Fehlersuche auf Daten zugreifen. Anfragedaten können bis zu 14 Tage
+in Webserver-Zugriffsprotokollen und bis zu 30 Tage in
+Support-Trace-Protokollen gespeichert werden. Diese Anbieterprotokolle
+sind vom höchstens 48 Stunden gültigen Suchcache getrennt.
 </p>
 
 <p>
-Weitere Informationen:
-<a href="https://osmfoundation.org/wiki/Privacy_Policy">
-OpenStreetMap-Datenschutz
-</a>
+Das Backend läuft bei Emergent hinter dem Netz von Cloudflare.
+Diese Dienste verarbeiten technisch erforderliche Verbindungsdaten,
+einschließlich IP-Adresse und Anfrageadresse. In Anfrageadressen
+können Suchtexte und Standortkoordinaten stehen. Das Backend verwendet
+die Geräte-IP-Adresse im Arbeitsspeicher zur Anfragebegrenzung.
+Nach Bestätigung von Emergent ist seit dem Deployment am
+30. November 2026 zwischen 01:12 und 01:17 UTC die reduzierte
+Anwendungsprotokollierung produktiv aktiv. Neue Anwendungslogs enthalten
+nur Anfrage-ID, Methode, Routenmuster, Status und Dauer, keine
+Querystrings, Ortsnamen, Koordinaten oder POST-Anfragekörper.
+Ältere Protokolle wurden dadurch nicht verändert. Aufbewahrung und
+Löschung dieser alten Logs sowie vorgeschalteter Plattform- und
+Cloudflare-Protokolle sind noch nicht geklärt.
 </p>
+
+<p>
+Kartenfunktionen können unabhängig von der Ortssuche
+OpenStreetMap-Kartenkacheln abrufen. Dabei erhält der Kartenanbieter
+technische Verbindungsdaten und die angeforderten Kartenausschnitte.
+</p>
+
+<ul>
+  <li><a href="https://locationiq.com/privacy">LocationIQ-Datenschutz</a></li>
+  <li><a href="https://locationiq.com/dpa">LocationIQ-Auftragsverarbeitung</a></li>
+  <li><a href="https://app.emergent.sh/privacy-policy">Emergent-Datenschutz</a></li>
+  <li><a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap-Datenschutz</a></li>
+</ul>
 
 <h2>6. In-App-Käufe und RevenueCat</h2>
 
@@ -298,11 +345,20 @@ an. Diese können durch beteiligte Server
 und Dienstanbieter verarbeitet werden.
 </p>
 
+<h3>Freiwillige Nutzungsanalyse</h3>
+
 <p>
-Die App verwendet nach dem geprüften
-Entwicklungsstand keine eigenständigen
-Werbe- oder Analyse-SDKs zur allgemeinen
-Verhaltensverfolgung.
+Nur nach Ihrer Einwilligung sendet die App festgelegte
+Nutzungsereignisse an das Backend des Entwicklers. Dazu gehören
+Sitzungen, geöffnete Werkzeuge, erfolgreiche Nutzung, die Gratisgrenze
+und der Kaufablauf, zusammen mit App-Version, Gratis-/Vollversion,
+groben Fehlerkategorien und einer zufälligen Analysekennung.
+Logbuchinhalte, Rufzeichen, Suchtexte, Standorte, Audioaufnahmen,
+Zahlungsdaten und Werbe-IDs werden dabei nicht übertragen.
+Einzelne Ereignisse werden nach 90 Tagen gelöscht. Die Einwilligung
+kann in den Einstellungen unter „Nutzungsanalyse“ widerrufen werden;
+dort kann auch die Löschung der zugehörigen Analysedaten angefordert
+werden. Grundlage dieser freiwilligen Verarbeitung ist die Einwilligung.
 </p>
 
 <h2>8. Sprach- und Mikrofonfunktionen</h2>
@@ -422,15 +478,18 @@ erforderlich ist.
 
 <p>
 Empfänger können insbesondere
-Backend-Hostinganbieter, RevenueCat,
-Google Play, QRZ.com, HamQTH und
-OpenStreetMap-Dienste sein.
+Emergent als Backend-Hostinganbieter, Cloudflare, LocationIQ,
+RevenueCat, Google Play, QRZ.com, HamQTH, RepeaterBook,
+OpenAIP und OpenStreetMap-Dienste sein.
 </p>
 
 <p>
 Einige Anbieter verarbeiten Daten
 außerhalb des Europäischen Wirtschaftsraums,
-insbesondere in den USA.
+insbesondere in den USA. Bei LocationIQ ist nach Anbieterangaben
+auch ein auf Support und Fehlersuche beschränkter Zugriff aus Indien
+möglich. Die Standard-DPA von LocationIQ gilt laut Anbieter auch im
+kostenlosen Tarif und bezieht EU-Standardvertragsklauseln (Modul 2) ein.
 </p>
 
 <p>
@@ -470,10 +529,11 @@ Löschung angefragt werden.
 </p>
 
 <p>
-Für Daten, die bei QRZ.com, HamQTH,
-OpenStreetMap oder Hosting-Anbietern
-gespeichert werden, gelten deren
-jeweilige Aufbewahrungsregeln.
+Für LocationIQ gelten die in Abschnitt 5 genannten Anbieter-Logfristen
+von bis zu 14 beziehungsweise 30 Tagen. Eigene Suchcaches gelten
+höchstens 48 Stunden, freiwillige Analyseereignisse 90 Tage.
+Für Daten bei QRZ.com, HamQTH, OpenStreetMap und weiteren
+Anbietern gelten ergänzend deren jeweilige Aufbewahrungsregeln.
 </p>
 
 <p>
